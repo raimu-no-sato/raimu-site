@@ -104,7 +104,7 @@
           <span style="color:var(--red);font-weight:700">*</span> は必須項目です。
         </p>
 
-        <div class="form-box">
+        <div class="form-box" id="contact-form" style="scroll-margin-top:90px">
           <form class="form-stack" action="https://formspree.io/f/xjglypnk" method="POST">
             <input type="hidden" name="_subject" value="来夢の里 お問い合わせ">
 
@@ -255,6 +255,17 @@
   document.querySelectorAll('nav a').forEach(function(a){
     a.addEventListener('click', function(){ nav.classList.remove('open'); toggle.textContent = '☰'; });
   });
+})();
+</script>
+<script>
+(function(){
+  // sweets.html の「フォームで注文する」から来たとき、お菓子のご注文を選択済みにする
+  var p = new URLSearchParams(location.search);
+  if (p.get('type') !== 'sweets') return;
+  var sel = document.querySelector('select[name="inquiry_type"]');
+  var msg = document.querySelector('textarea[name="message"]');
+  if (sel) sel.value = 'お菓子のご注文';
+  if (msg) msg.placeholder = '例）かりんとう 2袋、キャラメルポップコーン 1袋\n受け取り希望日：〇月〇日\n受け取り方法：施設窓口';
 })();
 </script>
 </body>
